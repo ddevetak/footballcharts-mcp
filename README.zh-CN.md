@@ -2,6 +2,8 @@
 
 [![npm](https://img.shields.io/npm/v/footballcharts-mcp)](https://www.npmjs.com/package/footballcharts-mcp) [![license](https://img.shields.io/npm/l/footballcharts-mcp)](LICENSE)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ddevetak-footballcharts-mcp-68f8e1c8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ddevetak-footballcharts-mcp-68f8e1c8)
+
 [English](README.md) · **简体中文**
 
 让支持 MCP 的 AI 客户端（Cursor、Cherry Studio、Cline、Windsurf 等）直接查询 **44 个国家和地区 98 个足球联赛**的数据：赛果、半场比分、每个进球的分钟数、每 15 分钟进球分布、积分榜和赛程。

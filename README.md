@@ -2,6 +2,8 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/ddevetak/footballcharts-mcp?style=social)](https://github.com/ddevetak/footballcharts-mcp/stargazers) [![npm](https://img.shields.io/npm/v/footballcharts-mcp)](https://www.npmjs.com/package/footballcharts-mcp) [![npm downloads](https://img.shields.io/npm/dm/footballcharts-mcp)](https://www.npmjs.com/package/footballcharts-mcp) [![license](https://img.shields.io/npm/l/footballcharts-mcp)](LICENSE) [![MCP registry](https://img.shields.io/badge/MCP%20registry-io.github.ddevetak%2Ffootballcharts--mcp-blue)](https://registry.modelcontextprotocol.io) [![Glama MCP server](https://glama.ai/mcp/servers/ddevetak/footballcharts-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ddevetak/footballcharts-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ddevetak-footballcharts-mcp-68f8e1c8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ddevetak-footballcharts-mcp-68f8e1c8)
+
 **English** · [简体中文 (Simplified Chinese)](README.zh-CN.md)
 
 Give your AI assistant football (soccer) data for **98 leagues** (across 44 countries) — including the lower divisions and women's leagues other sources skip: **standings & expected points (xPTS)**, **team-level xG (~60 leagues)**, results with half-time scores and first-goal minutes, fixtures with calibrated probabilities, 15-minute goal timing, and **10,000-run Monte Carlo season projections** from [football-charts.com](https://www.football-charts.com).
