@@ -10,6 +10,29 @@ Give your AI assistant football (soccer) data for **98 leagues** (across 44 coun
 
 FC publishes **probabilities and a public calibration record — not betting tips**. Every model probability is published before kickoff and scored after; the `get_track_record` tool returns that record (hit rate, Brier score, reliability buckets).
 
+## Try the soccer data MCP server in ChatGPT or Claude
+
+Football Charts uses the Model Context Protocol (MCP) to give assistants access to fixtures, results and team statistics from its football data API. Here’s how to check a season in two tool calls.
+
+Open [Football Charts in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abd101a8358819189ff5cfd10b600e2) or [Football Charts in Claude](https://claude.ai/directory/connectors/football-charts), connect it and ask this question.
+
+> Use Football Charts for Germany’s 2. Bundesliga in 2025/26 (germany2, 2025-2026). Sum the teams’ games played and divide by two. Now get just the last four results. Which stage are they from, and how many were 0:0 at half-time? Cite the source.
+
+**Check the answer.** The [2025/26 table](https://api.football-charts.com/api/v1/leagues/germany2/table/?season=2025-2026) has 18 teams with 34 games each, or **306 league matches**. The last four [results](https://api.football-charts.com/api/v1/leagues/germany2/results/?season=2025-2026) all have `stage=post`. Two were 0:0 at half-time. Training a regular-season model on all 310 rows would include the playoffs.
+
+[Reproduce the stage split in Node 18+](examples/check-season.mjs) from this repository with no API key. Choose either command.
+
+```sh
+npm ci && node examples/check-season.mjs   # hosted MCP, using the official SDK
+node examples/check-season.mjs --rest      # REST, no packages needed
+```
+
+**Can you use all 306 league matches for an xG model?** The [coverage CSV](https://www.football-charts.com/xg-data/coverage.csv) counted both teams’ xG for 306 of 310 results on 13 December 2026. The totals alone cannot tell you which four lack xG. The script reads the latest counts and shows the stage split separately. [See how to check another league or season](https://www.football-charts.com/xg-data).
+
+**Which leagues had xG for every stored result in 2025/26?** The same file shows seven of 78. England’s Championship and League One each had 557 of 557. England’s Premier League, Italy’s Serie A and Spain’s LaLiga each had 380 of 380. Poland’s Ekstraklasa and Turkey’s Super Lig each had 306 of 306. A further 43 leagues had gaps and 28 had no paired values. This compares entries labelled `2025-2026` only. It cannot establish that every scheduled match was stored.
+
+Use `node examples/check-season.mjs --coverage` to reproduce the league comparison with no packages. The match example uses the free current and previous season window. The coverage check keeps working when 2025/26 leaves that window.
+
 ## Quick install (one click, no API key needed)
 
 [![Install in Cursor](https://img.shields.io/badge/Cursor-Install%20MCP-000000?style=for-the-badge)](https://cursor.com/en/install-mcp?name=football-charts&config=eyJ1cmwiOiJodHRwczovL21jcC5mb290YmFsbC1jaGFydHMuY29tL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC?style=for-the-badge)](https://vscode.dev/redirect/mcp/install?name=football-charts&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.football-charts.com/mcp%22%7D)
