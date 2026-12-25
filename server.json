@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ddevetak/footballcharts-mcp",
-  "description": "Tables, results, fixtures, goal timing, season projections: 98 football leagues incl. lower tiers",
+  "description": "Tables, results, fixtures, goal timing, season projections: 100 football leagues incl. lower tiers",
   "repository": {
     "url": "https://github.com/ddevetak/footballcharts-mcp",
     "source": "github"
   },
-  "version": "0.7.0",
+  "version": "0.8.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "footballcharts-mcp",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "transport": {
         "type": "stdio"
       },

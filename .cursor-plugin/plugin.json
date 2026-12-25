@@ -1,8 +1,8 @@
 {
   "name": "football-charts",
   "displayName": "Football Charts",
-  "version": "1.0.0",
-  "description": "Football (soccer) statistics for 98 leagues in 44 countries, including lower divisions and women's leagues: results with half-time scores, league tables, fixtures, goal timing and season projections. Read-only, no API key needed.",
+  "version": "1.0.1",
+  "description": "Football (soccer) statistics for 100 leagues in 46 countries, including lower divisions and women's leagues: results with half-time scores, league tables, fixtures, goal timing and season projections. Read-only, no API key needed.",
   "author": {
     "name": "Football Charts",
     "email": "contact@football-charts.com",

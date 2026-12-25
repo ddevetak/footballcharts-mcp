@@ -4,7 +4,7 @@ Official documentation for the **[Football Charts](https://www.football-charts.c
 
 ## Overview
 
-[Football Charts](https://www.football-charts.com) provides daily calibrated **Dixon–Coles match probabilities**, **10,000-run Monte Carlo season simulations**, **goal-minute timing distributions**, and **historical pre-match odds archives** across **98 football leagues** (44 countries) worldwide.
+[Football Charts](https://www.football-charts.com) provides daily calibrated **Dixon–Coles match probabilities**, **10,000-run Monte Carlo season simulations**, **goal-minute timing distributions**, and **historical pre-match odds archives** across **100 football leagues** (46 countries) worldwide.
 
 - **Homepage:** [https://www.football-charts.com](https://www.football-charts.com)
 - **Daily Match Predictions:** [https://www.football-charts.com/predictions](https://www.football-charts.com/predictions)

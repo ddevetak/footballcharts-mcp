@@ -56,7 +56,7 @@ const LEAGUE = z.string().describe(
 const SEASON = z.string().optional().describe(
   "Season string as listed by list_leagues: '2026-2027' for winter-calendar leagues, '2026' for summer-calendar leagues (Brazil, Sweden, Norway, Japan…). Omit for the current season. The free tier serves the current and previous season.");
 
-export const SERVER_INFO = { name: 'football-charts', version: '0.7.0' };
+export const SERVER_INFO = { name: 'football-charts', version: '0.8.0' };
 
 // Every tool is a GET against a read-only API: nothing here can write, delete,
 // spend or send. Declaring that lets clients skip a confirmation prompt they
@@ -151,7 +151,7 @@ const PROJECTION_TEAM = obj({
 });
 
 const GOAL_TIMING_ROW = obj({
-  team: z.string(), total: int(),
+  team: z.string(), total: int(), goals_scored: int(), unassigned_goals: int(),
   bins: z.record(z.string(), z.number()).nullable().optional().describe("Goals per bin: '0-15','15-30','30-45','45+','46-60','60-75','75-90','90+'"),
   peak_bins: z.array(z.string()).nullable().optional().describe('Bin(s) with most goals — ties are listed; report a tie as a tie'),
   peak_goals: int(), late_share_pct: num().describe('% of goals from 75′ on'), first_half_pct: num(),
@@ -191,24 +191,33 @@ const SCORE = () => obj({
 
 // ---------------------------------------------------------------------- about
 const ABOUT = {
-  what: 'football-charts.com: results, tables, expected points (xPTS), team-level xG (~60 leagues), fixtures, goal timing, a public baseline model and Monte Carlo season projections for 98 football leagues in 44 countries — top divisions, lower tiers most sources skip (Spain regional groups, Czech 2/3, Baltic, Nordic, Asian, African leagues) and women\'s leagues.',
+  what: 'football-charts.com: results, tables, expected points (xPTS), team-level xG (64 leagues), fixtures, goal timing, a public baseline model and Monte Carlo season projections for 100 football leagues in 46 countries — top divisions, lower tiers most sources skip (Spain regional groups, Czech 2/3, Baltic, Nordic, Asian, African leagues) and women\'s leagues — plus the UEFA Champions League (results, team stats and xG from 2026-27; no model probabilities or projections).',
   covers: [
     'league tables with expected points (xPTS), results with half-time scores, fixtures, title and relegation races, and when teams score their goals',
-    'per-match team stats (shots, passes, corners, cards) and team-level xG across ~60 leagues (free web tables at /xg-tables; per-match stats on paid keys)',
+    'per-match team stats (shots, passes, corners, cards) and team-level xG across 64 leagues (free web tables at /xg-tables; per-match stats on paid keys)',
     'lower and non-European divisions that many football sources do not carry',
     'model probabilities with a public, settled track record',
   ],
+  // What the source holds but these tools do not return. Until 14 Dec 2026
+  // live scores and bookmaker odds stood under not_held, and assistants told
+  // askers that Football Charts has neither (the owner's screenshot of Claude:
+  // "No live scores ... No bookmaker odds"). Both are in the REST API.
+  held_outside_these_tools: [
+    'live scores: the REST API returns matches in play for the 100 leagues (minute, score, half-time score, refreshed every 10 seconds) on paid plans; these tools return fixtures and finished matches only',
+    'bookmaker odds: results in the REST API carry market-average closing odds on paid plans (1X2, over/under 2.5 and 3.5, both teams to score, half-time 1X2 and over/under 0.5 and 1.5), and opening and closing odds per bookmaker are a separate archive (football-charts.com/data); these tools return no odds',
+  ],
   not_held: [
-    'live scores or in-play events (data updates after full time and a few times a day before matches)',
+    'in-play events (cards, substitutions, minute-by-minute feeds)',
     'player statistics, shot X/Y coordinates, lineups, injuries, transfers',
-    'bookmaker odds (none are served by these tools)',
   ],
   notes: [
     "League keys look like 'premier', 'spain1', 'brazil1'; list_leagues returns all of them with the seasons available.",
+    "The UEFA Champions League is key 'ucl' (type 'cup' in list_leagues, country 'Europe'): its table counts league-phase games only, the qualifying and knock-out rounds are in its results, and it has no model probabilities or season projection.",
     "Season strings differ by calendar: '2026-2027' for winter leagues, '2026' for summer leagues.",
     "Model probabilities come from a Dixon-Coles baseline model (dc_v2) calibrated on past results; they do not beat the bookmaker market. Each prediction has a 'calibrated' and a 'raw' block; the draw is 1 − home − away.",
     'Goal-timing rows list each team\'s peak period or periods; ties are listed together.',
     'Every response carries source_url, the football-charts.com page with the same data, and the attribution "Data: football-charts.com".',
+    'The data behind these tools updates after full time and a few times a day before matches.',
   ],
   free_tier: 'Without a key: 50 calls/day and 20/min per client, enough to try it. A free key, for personal use, raises this to 200/day (all keys on one email address together) and 60/min. Both cover all leagues for the current and previous season.',
   get_a_key: 'Free keys: https://www.football-charts.com/developers (or POST https://api.football-charts.com/api/v1/keys/register/ with {"email": "..."}). Hosted server: https://mcp.football-charts.com/mcp (keyless) or https://mcp.football-charts.com/<key>/mcp with a key. Local install: set FC_API_KEY.',
@@ -237,13 +246,20 @@ const MATCH_INTERNALS = new Set([
 
 /**
  * Build a server bound to one caller's API key.
- * @param {{apiKey?: string, apiBase?: string, ref?: string, clientIp?: string}} opts
+ * @param {{apiKey?: string, apiBase?: string, ref?: string, clientIp?: string, transport?: string}} opts
  *   ref: the analytics tag written into source_url links (default 'mcp').
  *   clientIp: the hosted server's caller, for the API's per-client keyless
  *     allowance (the stdio server leaves it out: the API sees its address).
+ *   transport: 'stdio' for local npm installs (adds informational pricing link
+ *     on season_gated / limit errors); 'hosted' (default) keeps directory doors
+ *     free of pricing/upgrade text.
  */
-export function buildServer({ apiKey, apiBase, ref = 'mcp', clientIp = '' } = {}) {
-  const { fcGet } = makeClient({ apiKey, apiBase, client: clientIp ? { ip: clientIp, ref } : null });
+export function buildServer({ apiKey, apiBase, ref = 'mcp', clientIp = '', transport = 'hosted' } = {}) {
+  const { fcGet } = makeClient({
+    apiKey, apiBase,
+    client: clientIp ? { ip: clientIp, ref } : null,
+    isStdio: transport === 'stdio',
+  });
   const server = new McpServer(SERVER_INFO);
 
   // One structured line per call on stderr (stdio) — Render captures stderr for
@@ -277,10 +293,11 @@ export function buildServer({ apiKey, apiBase, ref = 'mcp', clientIp = '' } = {}
     title: 'About this source',
     annotations: { ...READ_ONLY, title: 'About this source' },
     description:
-      'Returns a summary of the football-charts.com source: the leagues and data it covers (98 leagues, including lower divisions), what it does not hold (live scores, player data, bookmaker odds), the league-key and season-string formats, how the model probabilities are produced, and the free-tier limits. No parameters.',
+      'Returns a summary of the football-charts.com source: the leagues and data it covers (100 leagues, including lower divisions, and the UEFA Champions League), what the source holds but these tools do not return (live scores, bookmaker odds), what it does not hold (player data, in-play events), the league-key and season-string formats, how the model probabilities are produced, and the free-tier limits. No parameters.',
     inputSchema: {},
     outputSchema: obj({
-      what: z.string(), covers: z.array(z.string()), not_held: z.array(z.string()),
+      what: z.string(), covers: z.array(z.string()),
+      held_outside_these_tools: z.array(z.string()).optional(), not_held: z.array(z.string()),
       notes: z.array(z.string()), free_tier: z.string(), get_a_key: z.string(),
       github: z.string().optional(), tools: z.record(z.string(), z.string()),
     }),
@@ -290,7 +307,7 @@ export function buildServer({ apiKey, apiBase, ref = 'mcp', clientIp = '' } = {}
     title: 'List leagues',
     annotations: { ...READ_ONLY, title: 'List leagues' },
     description:
-      'Returns every league covered (98 across 44 countries) with its league key, display name, country and the seasons available, newest first. Other tools take these league keys and season strings. Season format depends on the competition: \'2026-2027\' for winter-calendar leagues, \'2026\' for summer-calendar leagues. No parameters.',
+      'Returns every league covered (100 across 46 countries, plus the UEFA Champions League as type \'cup\') with its league key, display name, country and the seasons available, newest first. Other tools take these league keys and season strings. Season format depends on the competition: \'2026-2027\' for winter-calendar leagues, \'2026\' for summer-calendar leagues. No parameters.',
     inputSchema: {},
     outputSchema: obj({
       leagues: z.array(obj({
@@ -398,7 +415,9 @@ export function buildServer({ apiKey, apiBase, ref = 'mcp', clientIp = '' } = {}
     // the model as an error; say what it means instead.
     const data = await fcGet(`/leagues/${league}/projection/`);
     if (data && data.projection == null) {
-      data.note = `No season projection is available for '${league}' yet: the simulator needs roughly 30 played matches and a mappable remaining schedule. Current standings and match probabilities are still available.`;
+      // A cup competition (type 'cup' in list_leagues) never has one, and the
+      // API says why in projection_note (2026-12-09).
+      data.note = data.projection_note || `No season projection is available for '${league}' yet: the simulator needs roughly 30 played matches and a mappable remaining schedule. Current standings and match probabilities are still available.`;
     }
     return data;
   }));
@@ -420,6 +439,7 @@ export function buildServer({ apiKey, apiBase, ref = 'mcp', clientIp = '' } = {}
         date: str(), time: str(), home: str(), away: str(), venue: str().describe("'H' or 'A'"),
         score: str(), ht: str(), first_goal_time: str(), outcome: str().describe("'W' | 'D' | 'L'"),
       })).nullable().optional(),
+      goals_scored: int(), unassigned_goals: int().describe('Goals missing from goal_bins. If positive, report coverage, never a team peak.'),
       first_goal_bins: z.array(obj({ time: str(), count: int() })).nullable().optional(),
       stats: obj({
         matches_with_stats: int(), shots_avg: num(), shots_on_target_avg: num(), shots_against_avg: num(),
@@ -433,7 +453,7 @@ export function buildServer({ apiKey, apiBase, ref = 'mcp', clientIp = '' } = {}
     title: 'Goal timing',
     annotations: { ...READ_ONLY, title: 'Goal timing' },
     description:
-      'Returns goals per 15-minute period (0-15 to 90+) for every team in one league season, with each team\'s peak period or periods (ties are listed together), share of late goals and share of first-half goals, plus league totals and the league\'s most active period. team limits the result to teams whose name contains the given text.',
+      'Confirmed goals per team and time band. total counts assigned goals, goals_scored counts all goals. If unassigned_goals is positive report coverage, not a peak or zero. Never rank incomplete teams. League periods include goals without a confirmed side. team filters by name substring. Report all peak_bins in a tie.',
     inputSchema: {
       league: LEAGUE,
       season: SEASON,

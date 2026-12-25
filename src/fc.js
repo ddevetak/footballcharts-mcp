@@ -22,7 +22,7 @@ export function withTool(name, fn) {
   return toolContext.run(name, fn);
 }
 
-export function makeClient({ apiKey = '', apiBase, client = null } = {}) {
+export function makeClient({ apiKey = '', apiBase, client = null, isStdio = false } = {}) {
   const base = (apiBase || process.env.FC_API_BASE || DEFAULT_BASE).replace(/\/$/, '');
 
   async function fcGet(path, params = {}) {
@@ -70,9 +70,17 @@ export function makeClient({ apiKey = '', apiBase, client = null } = {}) {
     if (!res.ok) {
       const err = body?.error || {};
       if (err.code === 'season_gated') {
-        throw new Error('That season is outside the free window, which covers the current and previous season of each league. list_leagues shows the exact season strings available.');
+        const baseMsg = 'That season is outside the free window, which covers the current and previous season of each league. list_leagues shows the exact season strings available.';
+        const stdioHint = isStdio
+          ? ' Historical seasons back to 2015, per-match xG and closing odds: https://www.football-charts.com/football-api-pricing'
+          : '';
+        throw new Error(baseMsg + stdioHint);
       }
-      throw new Error(err.message || `football-charts API error ${res.status} (${err.code || 'unknown'})`);
+      const msg = err.message || `football-charts API error ${res.status} (${err.code || 'unknown'})`;
+      if (isStdio && res.status === 429 && !msg.includes('football-charts.com')) {
+        throw new Error(`${msg} Free keys and plans: https://www.football-charts.com/developers`);
+      }
+      throw new Error(msg);
     }
     return body;
   }

@@ -1,10 +1,10 @@
 {
   "manifest_version": "0.3",
   "name": "footballcharts-mcp",
-  "display_name": "Football Charts — football data for 98 leagues",
-  "version": "0.7.0",
-  "description": "Tables, results, fixtures, goal timing and season projections for 98 football leagues, lower divisions included. No key needed.",
-  "long_description": "Give Claude football data for **98 leagues in 44 countries** — top divisions, the lower tiers most sources skip (Spanish regional groups, Czech 2/3, Baltic, Nordic, Asian and African leagues) and women's leagues.\n\nTen read-only tools: league tables (classic, luck-adjusted, goals), results with half-time scores and first-goal minutes, upcoming fixtures with a public baseline model's probabilities, one-match detail, Monte Carlo season projections (title / top-4 / relegation, 10,000 runs, daily), team pages, goal timing per 15-minute bin, and the model's public calibration record (hit rate, Brier score, reliability).\n\n**Works without an API key** (50 calls/day per client, enough to try it). A free key from football-charts.com/developers, for personal use, raises that to 200/day. Current and previous season per league; no bookmaker odds.\n\nStatistics, not betting advice. Data by football-charts.com.",
+  "display_name": "Football Charts — football data for 100 leagues",
+  "version": "0.8.0",
+  "description": "Tables, results, fixtures, goal timing and season projections for 100 football leagues, lower divisions included. No key needed.",
+  "long_description": "Give Claude football data for **100 leagues in 46 countries** — top divisions, the lower tiers most sources skip (Spanish regional groups, Czech 2/3, Baltic, Nordic, Asian and African leagues) and women's leagues.\n\nTen read-only tools: league tables (classic, luck-adjusted, goals), results with half-time scores and first-goal minutes, upcoming fixtures with a public baseline model's probabilities, one-match detail, Monte Carlo season projections (title / top-4 / relegation, 10,000 runs, daily), team pages, goal timing per 15-minute bin, and the model's public calibration record (hit rate, Brier score, reliability).\n\n**Works without an API key** (50 calls/day per client, enough to try it). A free key from football-charts.com/developers, for personal use, raises that to 200/day. Current and previous season per league; no bookmaker odds.\n\nStatistics, not betting advice. Data by football-charts.com.",
   "author": {
     "name": "Damir Devetak / Football Charts",
     "email": "contact@football-charts.com",
@@ -38,7 +38,7 @@
     },
     {
       "name": "list_leagues",
-      "description": "Every league covered (98 across 44 countries) with its key, country and seasons available."
+      "description": "Every league covered (100 across 46 countries) with its key, country and seasons available."
     },
     {
       "name": "get_league_table",

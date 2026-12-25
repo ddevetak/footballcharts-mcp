@@ -1,6 +1,6 @@
 ---
 name: football-data
-description: Look up or code against football (soccer) statistics from Football Charts, covering results with half-time scores, league tables, fixtures, goal timing and season projections for 98 leagues, including lower divisions. Use when the user asks about football results, tables or fixtures, or writes code that needs football data.
+description: Look up or code against football (soccer) statistics from Football Charts, covering results with half-time scores, league tables, fixtures, goal timing and season projections for 100 leagues, including lower divisions. Use when the user asks about football results, tables or fixtures, or writes code that needs football data.
 ---
 
 # Football Charts data

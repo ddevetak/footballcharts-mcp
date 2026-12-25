@@ -1,10 +1,10 @@
-# Football data MCP server — 98 leagues, ~60-league xG & xPTS, lower divisions included (Football Charts)
+# Football data MCP server — 100 leagues, ~60-league xG & xPTS, lower divisions included (Football Charts)
 
 [![GitHub stars](https://img.shields.io/github/stars/ddevetak/footballcharts-mcp?style=social)](https://github.com/ddevetak/footballcharts-mcp/stargazers) [![npm](https://img.shields.io/npm/v/footballcharts-mcp)](https://www.npmjs.com/package/footballcharts-mcp) [![npm downloads](https://img.shields.io/npm/dm/footballcharts-mcp)](https://www.npmjs.com/package/footballcharts-mcp) [![license](https://img.shields.io/npm/l/footballcharts-mcp)](LICENSE) [![MCP registry](https://img.shields.io/badge/MCP%20registry-io.github.ddevetak%2Ffootballcharts--mcp-blue)](https://registry.modelcontextprotocol.io) [![Glama MCP server](https://glama.ai/mcp/servers/ddevetak/footballcharts-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ddevetak/footballcharts-mcp)
 
 **English** · [简体中文 (Simplified Chinese)](README.zh-CN.md)
 
-Give your AI assistant football (soccer) data for **98 leagues** (across 44 countries) — including the lower divisions and women's leagues other sources skip: **standings & expected points (xPTS)**, **team-level xG (~60 leagues)**, results with half-time scores and first-goal minutes, fixtures with calibrated probabilities, 15-minute goal timing, and **10,000-run Monte Carlo season projections** from [football-charts.com](https://www.football-charts.com).
+Give your AI assistant football (soccer) data for **100 leagues** (across 46 countries) — including the lower divisions and women's leagues other sources skip: **standings & expected points (xPTS)**, **team-level xG (~60 leagues)**, results with half-time scores and first-goal minutes, fixtures with calibrated probabilities, 15-minute goal timing, and **10,000-run Monte Carlo season projections** from [football-charts.com](https://www.football-charts.com).
 
 > **Looking for a reliable [Understat](https://www.football-charts.com/alternatives/understat) or [FBref](https://www.football-charts.com/alternatives/fbref) team-xG alternative?** Zero scraping, always-on hosted MCP & REST API (`https://api.football-charts.com/api/v1`), native `?format=csv` and Google Sheets `=IMPORTDATA`. Team & match grain only (no player xG or shot X/Y coordinates).
 
@@ -61,7 +61,7 @@ curl -X POST https://api.football-charts.com/api/v1/keys/register/ \
   -d '{"email":"you@example.com"}'
 ```
 
-The key (`fc_...`) is shown once — store it. Both tiers: all 98 leagues
+The key (`fc_...`) is shown once — store it. Both tiers: all 100 leagues
 (top and lower divisions, women's leagues), current + previous season,
 model probabilities and daily 10,000-run Monte Carlo projections, **no
 betting odds** (the historical odds archive is a paid dataset at
@@ -120,7 +120,7 @@ Ten read-only tools. Each description says what the tool returns.
 | tool | use it for |
 |---|---|
 | `about_football_charts` | Summary of the source: leagues covered, what it does not hold, league-key and season formats, how to read the probabilities. |
-| `list_leagues` | Every league covered (98 across 44 countries) with its key, country and seasons available. |
+| `list_leagues` | Every league covered (100 across 46 countries) with its key, country and seasons available. |
 | `get_league_table` | Standings for one league season with form, expected points and a luck category; `view=luck` or `goals` for alternative rankings. |
 | `get_results` | Finished matches of one league season with full-time and half-time scores and first-goal minute; filter by `team`, keep the latest N with `last`. |
 | `get_fixtures` | Upcoming matches of one league with the model's calibrated probabilities. |
@@ -138,6 +138,7 @@ carry no bookmaker odds. Opening and closing odds per bookmaker for 98 leagues,
 
 ## Changelog
 
+- **0.8.0** — 100 leagues in 46 countries, and the UEFA Champions League as a cup (key `ucl`); `about_football_charts` now lists what the source holds outside these tools (live scores and closing odds are in the REST API on paid plans); `get_goal_timing` for a team returns `goals_scored` and `unassigned_goals`, and a goal is credited to a team only where the data decides it; a cup's empty projection carries the API's own note; a local install adds a link to the plans in the two error messages about an older season and the daily limit. No tool was added or removed.
 - **0.7.0** — without a key the allowance is 50 calls/day per client (was 100 per IP for local installs, and one shared budget on the hosted URL): the hosted server now tells the API which client it is calling for, so each keyless client has its own count, and the limit message says how to add a free key (200/day). No tool changed.
 - **0.6.0** — every answer links the football-charts.com page with the same data (`source_url`); `get_track_record` returns a calibration record (hit rate, Brier score, reliability buckets); descriptions say what each tool returns, with no instructions to the model, and each tool's title is also in `annotations.title`; outputs drop the site-only fields `roi_*`, `profit_*` and `gates`; `get_season_projection` explains a missing projection instead of failing output validation. Same ten tools and arguments.
 - **0.5.0** — every tool has an `outputSchema` and returns `structuredContent`; descriptions rewritten from the consumer side (purpose → when to use a sibling instead → one example); `get_match` drops storage internals. The tool list is ~6k tokens (was ~3k) — the schemas are the cost. Two deliberate choices: `list_leagues` keeps its `list_` prefix because it enumerates everything rather than fetching one thing, and `league` stays a free string rather than an enum of the 93 keys (an enum would add ~700 tokens to every tool; `list_leagues` resolves a name in one call). Schema leaves are untyped so that an unexpected `null` never fails a call; the field types are what the API returns (numbers for counts and probabilities, ISO dates, `'home:away'` score strings).

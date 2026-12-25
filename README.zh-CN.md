@@ -1,10 +1,10 @@
-# 免费足球数据 MCP 服务器 — 覆盖 98 个联赛（含中超与低级别联赛）
+# 免费足球数据 MCP 服务器 — 覆盖 100 个联赛（含中超与低级别联赛）
 
 [![npm](https://img.shields.io/npm/v/footballcharts-mcp)](https://www.npmjs.com/package/footballcharts-mcp) [![license](https://img.shields.io/npm/l/footballcharts-mcp)](LICENSE)
 
 [English](README.md) · **简体中文**
 
-让支持 MCP 的 AI 客户端（Cursor、Cherry Studio、Cline、Windsurf 等）直接查询 **44 个国家和地区 98 个足球联赛**的数据：赛果、半场比分、每个进球的分钟数、每 15 分钟进球分布、积分榜和赛程。
+让支持 MCP 的 AI 客户端（Cursor、Cherry Studio、Cline、Windsurf 等）直接查询 **46 个国家和地区 100 个足球联赛**的数据：赛果、半场比分、每个进球的分钟数、每 15 分钟进球分布、积分榜和赛程。
 
 - **中文接口文档（含 Python 示例与 CSV 样例）：** [https://www.football-charts.com/zh-cn/developers?ref=github](https://www.football-charts.com/zh-cn/developers?ref=github)
 - **开放数据集（92 个联赛补时进球占比排名，CC BY 4.0）：** [https://www.football-charts.com/zh-cn/dataset?ref=github](https://www.football-charts.com/zh-cn/dataset?ref=github)
@@ -50,7 +50,7 @@ npx --registry=https://registry.npmmirror.com -y footballcharts-mcp
 | 工具名 | 说明 |
 |---|---|
 | `about_football_charts` | 数据覆盖范围、赛季字符串写法与免费额度说明 |
-| `list_leagues` | 全部 98 个联赛（44 个国家和地区）的代码与可查询赛季 |
+| `list_leagues` | 全部 100 个联赛（46 个国家和地区）的代码与可查询赛季 |
 | `get_results` | 已完赛比赛：全场比分、半场比分、首个进球分钟数 |
 | `get_goal_timing` | 每 15 分钟进球分布（含 `45+` 与 `90+` 补时阶段） |
 | `get_league_table` | 联赛积分榜：积分、胜平负、进失球、近期状态 |
