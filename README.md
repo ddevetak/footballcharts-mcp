@@ -41,13 +41,33 @@ Use `node examples/check-season.mjs --coverage` to reproduce the league comparis
 - **Claude Code:** `claude mcp add football-charts -- npx -y footballcharts-mcp`
 - **REST / CSV API:** `https://api.football-charts.com/api/v1/` ([OpenAPI spec](https://api.football-charts.com/api/v1/openapi.json) · [free xG tables](https://www.football-charts.com/xg-tables))
 
-### Example: a real answer (21 Nov 2026)
+### Football Charts in ChatGPT · Premier League title race
 
-Asked on claude.ai with the hosted connector: *"Which Premier League teams are running hot or cold on expected points this season, and what does that mean for the title race?"* Claude called `get_league_table(league="premier", view="luck")` and `get_season_projection(league="premier")`:
+On 28 December 2026, Arsenal led Manchester City by **4 points**. The gap on expected points was just **1.18**. Try the same question with [Football Charts in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abd101a8358819189ff5cfd10b600e2).
+
+> Who leads the Premier League title race? Use only Football Charts. Show the top three by points, their expected points and title chances in a compact table. Add one takeaway.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/chatgpt-premier-league.png">
+  <img src="docs/images/chatgpt-premier-league.gif" alt="ChatGPT uses Football Charts to look up the Premier League standings and title projections. Arsenal led Manchester City by four points after 17 matches and had a 74.47% title chance.">
+</picture>
+
+[Full exchange with tool activity (PNG)](docs/images/chatgpt-premier-league.png) · [Data by football-charts.com](https://www.football-charts.com/leagues/england/premier-league)
+
+To repeat the comparison with the MCP server, find the league key with `list_leagues()`, then call `get_league_table(league="premier")` and `get_season_projection(league="premier")`.
+
+<details>
+<summary>See Claude use the hosted MCP connector directly · 21 November 2026</summary>
+
+> Which Premier League teams are running hot or cold on expected points this season, and what does that mean for the title race?
+
+Claude called `get_league_table(league="premier", view="luck")` and `get_season_projection(league="premier")`.
 
 ![Claude's answer built on Football Charts data: Premier League teams running hot (Brighton 22 points vs 14.3 expected, Arsenal 27 vs 21.1) and cold (Manchester United 8 vs 16.7) after 10 games](https://raw.githubusercontent.com/ddevetak/footballcharts-mcp/main/docs/images/claude-example.png)
 
 The same projection put Arsenal's title chance at 80% after 10 games (10,000 simulations).
+
+</details>
 
 ## No key needed
 
