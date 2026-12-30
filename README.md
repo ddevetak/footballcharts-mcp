@@ -41,20 +41,20 @@ Use `node examples/check-season.mjs --coverage` to reproduce the league comparis
 - **Claude Code:** `claude mcp add football-charts -- npx -y footballcharts-mcp`
 - **REST / CSV API:** `https://api.football-charts.com/api/v1/` ([OpenAPI spec](https://api.football-charts.com/api/v1/openapi.json) · [free xG tables](https://www.football-charts.com/xg-tables))
 
-### Football Charts in ChatGPT · Premier League title race
+### Chart demo in ChatGPT · personal app, 2025/26 Premier League
 
-On 28 December 2026, Arsenal led Manchester City by **4 points**. The gap on expected points was just **1.18**. Try the same question with [Football Charts in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abd101a8358819189ff5cfd10b600e2).
+This recording shows a **personal ChatGPT app** connected to the hosted server at `https://mcp.football-charts.com/mcp`, made on 30 December 2026. The chart comes from a tool on the hosted server that is **not in this repository's 0.8.0 code or npm package yet**. The [listed Football Charts app](https://chatgpt.com/plugins/plugin_asdk_app_6abd101a8358819189ff5cfd10b600e2) is updated through OpenAI's review and may answer the same question without a chart.
 
-> Who leads the Premier League title race? Use only Football Charts. Show the top three by points, their expected points and title chances in a compact table. Add one takeaway.
+> Show a chart of the 2025/26 Premier League table with points and expected points. Use Football Charts.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/chatgpt-premier-league.png">
-  <img src="docs/images/chatgpt-premier-league.gif" alt="ChatGPT uses Football Charts to look up the Premier League standings and title projections. Arsenal led Manchester City by four points after 17 matches and had a 74.47% title chance.">
+  <img src="docs/images/chatgpt-premier-league.gif" alt="A personal ChatGPT app connected to the hosted Football Charts server, in dark theme, shows the 2025/26 Premier League table as bars: points per club with a mark for expected points. Arsenal have 85 points against 78.8 expected; hovering Sunderland shows 54 points against 38.9 expected. ChatGPT then lists its key findings.">
 </picture>
 
-[Full exchange with tool activity (PNG)](docs/images/chatgpt-premier-league.png) · [Data by football-charts.com](https://www.football-charts.com/leagues/england/premier-league)
+[Chart and answer as one image (PNG)](docs/images/chatgpt-premier-league.png) · [Data by football-charts.com](https://www.football-charts.com/rankings/england/premier-league/2025-2026/classic)
 
-To repeat the comparison with the MCP server, find the league key with `list_leagues()`, then call `get_league_table(league="premier")` and `get_season_projection(league="premier")`.
+In the chart, Arsenal finished on **85 points** against **78.8** expected, and Sunderland took 54 points from an expected 38.9, the largest overperformance in the league.
 
 <details>
 <summary>See Claude use the hosted MCP connector directly · 21 November 2026</summary>
