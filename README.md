@@ -49,10 +49,10 @@ This recording shows a **personal ChatGPT app** connected to the hosted server a
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/chatgpt-premier-league.png">
-  <img src="docs/images/chatgpt-premier-league.gif" alt="A personal ChatGPT app connected to the hosted Football Charts server, in dark theme, shows the 2025/26 Premier League table as bars: points per club with a mark for expected points. Arsenal have 85 points against 78.8 expected; hovering Sunderland shows 54 points against 38.9 expected. ChatGPT then lists its key findings.">
+  <img src="docs/images/chatgpt-premier-league.gif" alt="The question is typed into ChatGPT, in dark theme, and sent. A personal ChatGPT app connected to the hosted Football Charts server then draws the 2025/26 Premier League table as a chart: points per club as bars with a mark for expected points. Hovering Sunderland shows 54 points against 38.9 expected. ChatGPT ends with a summary: Arsenal champions on 85 points against 78.8 expected, Sunderland the biggest overperformer at +15.1, Wolves the biggest underperformer at −12.8.">
 </picture>
 
-[Chart and answer as one image (PNG)](docs/images/chatgpt-premier-league.png) · [Data by football-charts.com](https://www.football-charts.com/rankings/england/premier-league/2025-2026/classic)
+[Question, chart and answer as one image (PNG)](docs/images/chatgpt-premier-league.png) · [Data by football-charts.com](https://www.football-charts.com/rankings/england/premier-league/2025-2026/classic)
 
 In the chart, Arsenal finished on **85 points** against **78.8** expected, and Sunderland took 54 points from an expected 38.9, the largest overperformance in the league.
 
