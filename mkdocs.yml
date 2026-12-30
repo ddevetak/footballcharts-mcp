@@ -1,8 +1,11 @@
 site_name: Football Charts MCP & API Documentation
-site_description: Official documentation for the Football Charts Model Context Protocol (MCP) server and keyless JSON REST API across 100 football leagues.
+site_description: Official documentation for the Football Charts Model Context Protocol (MCP) server and keyless JSON REST API for football results, team statistics and season projections.
 site_url: https://footballcharts.readthedocs.io/en/latest/
 repo_url: https://github.com/ddevetak/footballcharts-mcp
 theme:
   name: readthedocs
 nav:
   - Home: index.md
+  - Setup: setup.md
+  - Tools: tools.md
+  - Examples: examples.md

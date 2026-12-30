@@ -1,10 +1,28 @@
-# Football Charts MCP Server & Keyless JSON API
+# Football Charts MCP and API
 
-Official documentation for the **[Football Charts](https://www.football-charts.com)** Model Context Protocol (MCP) server and keyless REST API.
+Ask an AI assistant about football results, expected points, scoring patterns and season projections. The [Football Charts](https://www.football-charts.com) hosted MCP server supports **101 leagues across 46 countries** and the UEFA Champions League. You can try it without a key.
+
+## Start here
+
+| Goal | Guide |
+| --- | --- |
+| Connect an assistant or run a local server | [Setup, keys and limits](setup.md) |
+| Choose a data tool or draw a chart | [Tool reference and coverage](tools.md) |
+| Reproduce a title race or check a season | [Worked examples](examples.md) |
+
+## Hosted Keyless MCP Endpoint
+
+Use this URL in clients that support Streamable HTTP.
+
+```text
+https://mcp.football-charts.com/mcp
+```
+
+[Client-specific configurations](setup.md#hosted-server) · [Source and demo](https://github.com/ddevetak/footballcharts-mcp) · [Release history](https://github.com/ddevetak/footballcharts-mcp/blob/main/CHANGELOG.md)
 
 ## Overview
 
-[Football Charts](https://www.football-charts.com) provides daily calibrated **Dixon–Coles match probabilities**, **10,000-run Monte Carlo season simulations**, **goal-minute timing distributions**, and **historical pre-match odds archives** across **100 football leagues** (46 countries) worldwide.
+The API provides results, standings, 15-minute scoring patterns, Dixon–Coles probabilities and daily season projections from 10,000 simulations. [Historical odds archives](https://www.football-charts.com/data) are available separately.
 
 - **Homepage:** [https://www.football-charts.com](https://www.football-charts.com)
 - **Daily Match Predictions:** [https://www.football-charts.com/predictions](https://www.football-charts.com/predictions)
@@ -15,17 +33,3 @@ Official documentation for the **[Football Charts](https://www.football-charts.c
 - **Open dataset (results and goal timing, CC BY 4.0, DOI):** [https://doi.org/10.5281/zenodo.22295583](https://doi.org/10.5281/zenodo.22295583)
 - **Interactive Dixon–Coles & Shot-xG Calculator:** [https://www.football-charts.com/tools/dixon-coles-calculator](https://www.football-charts.com/tools/dixon-coles-calculator)
 - **Public Calibration Track Record:** [https://www.football-charts.com/track-record](https://www.football-charts.com/track-record)
-
-## Hosted Keyless MCP Endpoint
-
-Connect Claude Desktop, Cursor, Windsurf, or any MCP client directly to the remote streamable-HTTP endpoint:
-
-```json
-{
-  "mcpServers": {
-    "footballcharts": {
-      "url": "https://mcp.football-charts.com/mcp"
-    }
-  }
-}
-```

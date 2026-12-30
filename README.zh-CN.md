@@ -1,10 +1,19 @@
-# 免费足球数据 MCP 服务器 — 覆盖 100 个联赛（含中超与低级别联赛）
+# ![Football Charts MCP — 2025/26 赛季英超阿森纳与曼城的积分差](docs/images/football-charts-mcp.svg)
 
-[![npm](https://img.shields.io/npm/v/footballcharts-mcp)](https://www.npmjs.com/package/footballcharts-mcp) [![license](https://img.shields.io/npm/l/footballcharts-mcp)](LICENSE)
+[English](README.md) · **简体中文** · [在 ChatGPT 中试用](https://chatgpt.com/plugins/plugin_asdk_app_6abd101a8358819189ff5cfd10b600e2) · [在 Claude 中试用](https://claude.ai/directory/connectors/football-charts)
 
-[English](README.md) · **简体中文**
+通过 Football Charts 查询 **46 个国家和地区的 101 个足球联赛**，包括中超、女足和低级别联赛。还可查询欧冠。无需 API 密钥即可试用。
 
-让支持 MCP 的 AI 客户端（Cursor、Cherry Studio、Cline、Windsurf 等）直接查询 **46 个国家和地区 100 个足球联赛**的数据：赛果、半场比分、每个进球的分钟数、每 15 分钟进球分布、积分榜和赛程。
+> 请用 Football Charts 比较 2025/26 赛季英超各队的实际积分与预期积分。
+
+<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/chatgpt-premier-league.png">
+  <img src="docs/images/chatgpt-premier-league.gif" alt="ChatGPT 调用 Football Charts，对比英超各队的实际积分与预期积分。">
+</picture>
+</p>
+
+阿森纳领先曼城 7 分，两队的预期积分只差 1.8 分。演示使用连接托管服务器的个人版 ChatGPT 应用，应用目录中的版本可能以表格显示结果。[查看静态图](docs/images/chatgpt-premier-league.png) · [复现分析（英文）](docs/examples.md#premier-league)
 
 - **中文接口文档（含 Python 示例与 CSV 样例）：** [https://www.football-charts.com/zh-cn/developers?ref=github](https://www.football-charts.com/zh-cn/developers?ref=github)
 - **开放数据集（92 个联赛补时进球占比排名，CC BY 4.0）：** [https://www.football-charts.com/zh-cn/dataset?ref=github](https://www.football-charts.com/zh-cn/dataset?ref=github)
@@ -12,7 +21,7 @@
 
 ## 1. 免安装、免密钥直接连接（Streamable HTTP 托管端点）
 
-无需在本地安装 Node.js，也无需申请 API 密钥（托管端点不用密钥时每个客户端每天 50 次调用；在[中文开发者页面](https://www.football-charts.com/zh-cn/developers?ref=github)用邮箱注册免费密钥后每天 200 次，供个人使用，同一邮箱的所有密钥合计）：
+无需在本地安装 Node.js，也无需申请 API 密钥（托管端点不用密钥时每个客户端每天 50 次调用；在[中文开发者页面](https://www.football-charts.com/zh-cn/developers?ref=github)用邮箱注册免费密钥后，确认邮箱前每天 100 次，确认后每天 200 次，供个人使用，同一邮箱的所有密钥合计）：
 
 ```json
 {
@@ -50,14 +59,17 @@ npx --registry=https://registry.npmmirror.com -y footballcharts-mcp
 | 工具名 | 说明 |
 |---|---|
 | `about_football_charts` | 数据覆盖范围、赛季字符串写法与免费额度说明 |
-| `list_leagues` | 全部 100 个联赛（46 个国家和地区）的代码与可查询赛季 |
+| `list_leagues` | 101 个联赛和欧冠的代码与可查询赛季 |
 | `get_results` | 已完赛比赛：全场比分、半场比分、首个进球分钟数 |
 | `get_goal_timing` | 每 15 分钟进球分布（含 `45+` 与 `90+` 补时阶段） |
 | `get_league_table` | 联赛积分榜：积分、胜平负、进失球、近期状态 |
 | `get_team` | 单支球队单赛季：积分榜位置、比赛记录、进球时间统计 |
 | `get_fixtures` | 未来赛程 |
-| `get_match` | 单场比赛详情与历史交锋 |
+| `get_match` | 单场比赛详情、球队评分与赛果概率 |
 | `get_season_projection` | 赛季排名蒙特卡洛模拟（每天 10,000 次模拟更新） |
+| `get_track_record` | 模型预测记录、命中率和校准情况 |
+
+托管服务器还提供 `show_chart`。支持 MCP Apps 的客户端可以直接显示图表。[工具与数据覆盖范围（英文）](docs/tools.md) · [安装指南（英文）](docs/setup.md) · [更新记录](CHANGELOG.md)
 
 ## 许可证
 

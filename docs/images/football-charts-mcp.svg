@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Football Charts MCP · Football data for AI assistants</title>
+  <desc id="desc">Arsenal’s lead over Manchester City in the 2025/26 Premier League, comparing cumulative points after the same number of games. Level after 33, Arsenal finished seven points ahead after 38.</desc>
+  <!-- Source: get_results, premier, 2025-2026. One vertex per game, starting at zero. -->
+  <defs>
+    <linearGradient id="ground" x2="1" y2="0.3">
+      <stop stop-color="#10191f"/>
+      <stop offset=".55" stop-color="#0c181d"/>
+      <stop offset="1" stop-color="#0b2627"/>
+    </linearGradient>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#23e9ac" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#18d898" stop-opacity=".015"/>
+    </linearGradient>
+    <linearGradient id="trace">
+      <stop stop-color="#16b78a"/>
+      <stop offset="1" stop-color="#54ffbf"/>
+    </linearGradient>
+    <path id="gap" d="M691,218 702,218 713,164 724,164 735,164 746,164 757,164 768,164 779,164 790,110 801,110 812,146 823,92 834,128 845,128 856,182 867,182 878,182 889,182 900,146 911,110 922,110 933,92 944,146 955,110 966,110 977,146 988,182 999,182 1010,146 1021,110 1032,110 1043,164 1054,218 1065,182 1076,182 1087,182 1098,146 1109,92"/>
+  </defs>
+  <rect width="1200" height="300" rx="22" fill="url(#ground)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="46" y="100" width="98" height="98" rx="22" fill="#10b981"/>
+    <text x="95" y="170" text-anchor="middle" font-size="56" font-weight="bold" fill="#032b20" letter-spacing="-2">FC</text>
+    <text x="168" y="146" font-size="48" font-weight="bold" fill="#f5faf9" letter-spacing="-2">Football Charts <tspan fill="#40e5ab">MCP</tspan></text>
+    <text x="170" y="189" font-size="26" fill="#b7ccce">Football data for AI assistants</text>
+    <path d="M650 52V248" stroke="#34504f"/>
+    <g font-weight="bold" font-size="17">
+      <text x="691" y="52" fill="#eefaf6">Arsenal vs Man City · points gap</text>
+      <text x="1153" y="52" fill="#a1bdbc" text-anchor="end">2025/26</text>
+    </g>
+    <path d="M691 182H1109 M691 146H1109 M691 110H1109 M691 74H1109 M691 74V218 M746 74V218 M801 74V218 M856 74V218 M911 74V218 M966 74V218 M1021 74V218 M1076 74V218 M1109 74V218" fill="none" stroke="#21403f"/>
+    <path d="M691 218H1109" stroke="#436563" stroke-width="1.5"/>
+    <path d="M691,218 702,218 713,164 724,164 735,164 746,164 757,164 768,164 779,164 790,110 801,110 812,146 823,92 834,128 845,128 856,182 867,182 878,182 889,182 900,146 911,110 922,110 933,92 944,146 955,110 966,110 977,146 988,182 999,182 1010,146 1021,110 1032,110 1043,164 1054,218 1065,182 1076,182 1087,182 1098,146 1109,92V218Z" fill="url(#fill)"/>
+    <use href="#gap" stroke="url(#trace)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1109" cy="92" r="14" fill="#4cfab8" opacity=".15"/>
+    <circle cx="1109" cy="92" r="6" fill="#62ffc0"/>
+    <text x="1128" y="100" font-size="23" fill="#62ffc0" font-weight="bold">+7</text>
+    <g text-anchor="middle" font-size="15" fill="#a1bdbc">
+    <text x="691" y="245">0</text>
+    <text x="801" y="245">10</text>
+    <text x="911" y="245">20</text>
+    <text x="1021" y="245">30</text>
+    <text x="1109" y="245">38</text>
+    </g>
+    <text x="900" y="271" text-anchor="middle" font-size="14" letter-spacing="2" fill="#94b3b1">GAMES PLAYED</text>
+  </g>
+</svg>
