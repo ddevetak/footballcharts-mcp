@@ -19,6 +19,8 @@
 - **开放数据集（92 个联赛补时进球占比排名，CC BY 4.0）：** [https://www.football-charts.com/zh-cn/dataset?ref=github](https://www.football-charts.com/zh-cn/dataset?ref=github)
 - **完整历史赛季 API 与学术申请（中文）：** [https://www.football-charts.com/zh-cn/pricing?ref=github](https://www.football-charts.com/zh-cn/pricing?ref=github)
 
+点击 [GitHub 仓库](https://github.com/ddevetak/footballcharts-mcp)中的 **Star**，即可收藏这些示例。
+
 ## 1. 免安装、免密钥直接连接（Streamable HTTP 托管端点）
 
 无需在本地安装 Node.js，也无需申请 API 密钥（托管端点不用密钥时每个客户端每天 50 次调用；在[中文开发者页面](https://www.football-charts.com/zh-cn/developers?ref=github)用邮箱注册免费密钥后，确认邮箱前每天 100 次，确认后每天 200 次，供个人使用，同一邮箱的所有密钥合计）：

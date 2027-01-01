@@ -37,6 +37,8 @@ The [Football Charts MCP server](https://www.football-charts.com/mcp) connects A
 
 [See a Claude example](docs/examples.md#claude) · [Reproduce a 2. Bundesliga analysis](docs/examples.md#bundesliga) · [Check xG coverage](docs/examples.md#xg-coverage)
 
+To save these examples for your next project, select **Star** on [GitHub](https://github.com/ddevetak/footballcharts-mcp).
+
 ## Connect
 
 For a client that supports Streamable HTTP, paste this hosted server URL.
@@ -119,5 +121,3 @@ Explore the current and previous seasons across women’s leagues, men’s leagu
 ---
 
 [MIT license](LICENSE) for the server code. For personal research, credit “Data by [football-charts.com](https://www.football-charts.com)”. No resale of data. [Terms](https://www.football-charts.com/terms) · [Privacy](docs/setup.md#privacy) · [Report an issue](https://github.com/ddevetak/footballcharts-mcp/issues)
-
-If Football Charts helped your project, [star the repository](https://github.com/ddevetak/footballcharts-mcp) to help other developers find it.
